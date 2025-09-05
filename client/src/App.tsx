@@ -11,6 +11,7 @@ import DiseaseDetection from "@/pages/disease-detection";
 import MandiRates from "@/pages/mandi-rates";
 import Schemes from "@/pages/schemes";
 import Marketplace from "@/pages/marketplace";
+import AIRecommendations from "@/pages/ai-recommendations";
 import Helpline from "@/pages/helpline";
 import NotFound from "@/pages/not-found";
 
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/mandi-rates" component={MandiRates} />
       <Route path="/schemes" component={Schemes} />
       <Route path="/marketplace" component={Marketplace} />
+      <Route path="/ai-recommendations" component={AIRecommendations} />
       <Route path="/helpline" component={Helpline} />
       <Route component={NotFound} />
     </Switch>

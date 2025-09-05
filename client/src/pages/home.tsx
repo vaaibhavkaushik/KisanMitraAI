@@ -124,19 +124,21 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Statistics */}
-            <Card className="hover:shadow-lg transition-shadow" data-testid="card-analytics">
+            {/* AI Recommendations */}
+            <Card className="hover:shadow-lg transition-shadow" data-testid="card-ai-recommendations">
               <CardContent className="p-6">
                 <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
                   <BarChart className="text-purple-600 text-xl" />
                 </div>
-                <h3 className="text-xl font-semibold mb-3 text-card-foreground">Farm Analytics</h3>
+                <h3 className="text-xl font-semibold mb-3 text-card-foreground">AI Recommendations</h3>
                 <p className="text-muted-foreground mb-4">
-                  Track your farming activities, expenses, and profits with detailed analytics.
+                  Get personalized farming advice powered by advanced AI technology.
                 </p>
-                <Button variant="link" className="p-0 text-primary hover:text-primary/80 font-medium" disabled data-testid="button-coming-soon">
-                  Coming Soon
-                </Button>
+                <Link href="/ai-recommendations">
+                  <Button variant="link" className="p-0 text-primary hover:text-primary/80 font-medium" data-testid="link-try-ai">
+                    Try AI Assistant →
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </div>

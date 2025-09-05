@@ -32,6 +32,7 @@ export function Navigation() {
     { path: "/mandi-rates", label: "Mandi Rates" },
     { path: "/schemes", label: "Govt Schemes" },
     { path: "/marketplace", label: "Marketplace" },
+    { path: "/ai-recommendations", label: "AI Recommendations" },
     { path: "/helpline", label: "Helpline" },
   ];
 

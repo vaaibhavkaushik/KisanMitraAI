@@ -146,6 +146,11 @@ export default function MandiRates() {
                         <div>
                           <div className="font-medium">{rate.crop}</div>
                           <div className="text-sm text-muted-foreground">Per Quintal</div>
+                          {(rate as any).aiPredictions && (
+                            <div className="text-xs text-blue-600 font-medium mt-1" data-testid={`ai-prediction-${index}`}>
+                              AI: {(rate as any).aiPredictions.recommendation}
+                            </div>
+                          )}
                         </div>
                       </div>
                     </TableCell>
@@ -154,12 +159,22 @@ export default function MandiRates() {
                     <TableCell data-testid={`max-price-${index}`}>₹{rate.maxPrice.toLocaleString()}</TableCell>
                     <TableCell className="font-medium" data-testid={`avg-price-${index}`}>
                       ₹{rate.avgPrice.toLocaleString()}
+                      {(rate as any).aiPredictions && (
+                        <div className="text-sm text-muted-foreground">
+                          Next week: ₹{(rate as any).aiPredictions.nextWeekPrice}
+                        </div>
+                      )}
                     </TableCell>
                     <TableCell>
                       <div className={`flex items-center ${rate.trend > 0 ? 'text-green-600' : 'text-red-600'}`} data-testid={`trend-${index}`}>
                         {rate.trend > 0 ? <TrendingUp className="w-4 h-4 mr-1" /> : <TrendingDown className="w-4 h-4 mr-1" />}
                         {rate.trend > 0 ? '+' : ''}{rate.trend}%
                       </div>
+                      {(rate as any).aiPredictions && (
+                        <div className="text-xs text-muted-foreground mt-1">
+                          AI Confidence: {(rate as any).aiPredictions.confidence}%
+                        </div>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}
